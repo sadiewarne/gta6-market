@@ -35,6 +35,10 @@ other financial results.
 pip install -r requirements.txt
 python3 scripts/download_prices.py
 python3 scripts/run_sql.py sql/01_load.sql
+python3 scripts/run_sql.py sql/02_returns.sql
+python3 scripts/run_sql.py sql/03_event_windows.sql
+python3 scripts/run_sql.py sql/04_robustness.sql
+python3 scripts/make_chart.py
 ```
 
 ## Project structure
@@ -47,4 +51,51 @@ outputs/                 charts and result tables
 ```
 
 ## Findings
-*Coming soon.*
+
+![Take-Two share price with GTA 6 milestones](outputs/ttwo_gta6_timeline.png)
+
+**Short answer: GTA 6 news did not spread to related companies, and even
+for Take-Two, most big reactions are tangled up with earnings reports.**
+
+**Take-Two reacted, but mostly on earnings days.** Take-Two had an unusually
+large move (more than twice its normal 3-day swing) around 4 of the 7 GTA 6
+events. Three of those four were announced on the same day as quarterly
+earnings, so the GTA 6 effect can't be separated from the financial results:
+
+| Event | Take-Two CAR (3-day) | Same day as earnings? |
+|---|---|---|
+| Trailer announced (Nov 2023) | +9.1% | Yes |
+| Delay to Nov 2026 (Nov 2025) | -8.7% | Yes |
+| Release date confirmed (May 2026) | -8.1% | Yes |
+| Pre-order leak (May 2026) | +7.1% | No |
+
+**The cleanest test was the May 2025 delay** (announced on a Friday morning,
+no earnings that day). Take-Two fell about 8% that day, more than the whole
+market, but partly recovered, leaving -4.8% over three days, which isn't
+unusual for this stock. The market's first reaction was strong but didn't
+fully last.
+
+**Launch week barely moved Take-Two overall** (+0.6% from Nov 17 to Nov 23,
+2026), despite the record $3.79B day-one sales. The stock rose when reviews
+came out, then gave the gain back during a volatile week for the whole market.
+
+**Related companies didn't react in any consistent way.** Sony, Microsoft,
+GameStop, Nintendo, Nvidia and AMD moved in different directions on
+different events. Every unusually large move among them had another
+explanation (`data/confounds.csv`), such as Microsoft's and Nvidia's
+earnings, except one: Nintendo fell 9% around the release-date
+confirmation, for reasons this project couldn't identify.
+
+**Takeaway:** a simple analysis makes GTA 6 look like a big market mover.
+Checking for other news in the same window shows the clearly GTA 6-driven
+effect is much smaller, and limited to Take-Two.
+
+## Limitations
+- Event studies show what moved around a date, not what *caused* it.
+- Several GTA 6 announcements came with earnings reports, which can't be separated.
+- Abnormal returns subtract the whole market's move (SPY) one-for-one;
+  a fuller model would adjust for how sensitive each stock is to the market.
+- NTDOY is a US-traded receipt for a Japanese stock, so it also reflects the
+  yen and Tokyo trading hours.
+- Launch week coincided with large market-wide swings (SPY fell 3.6% on
+  Nov 20, 2026 and rose 4.7% on Nov 23).
