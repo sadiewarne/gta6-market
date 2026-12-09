@@ -5,22 +5,23 @@ built in SQL (DuckDB).
 
 ## Research question
 Did GTA 6 news move the market beyond Take-Two? How big were the
-reactions to delays, the release date, and the Nov 19, 2026 launch,
-and did they spread to related companies?
+reactions to the two delays, the Nov 19, 2026 launch,
+and did they spread to other related companies other than Take-Two?
 
 ## Data
 - **Daily stock prices** (2023 to present) from Yahoo Finance via `yfinance`:
   - TTWO (Take-Two, publisher of GTA 6)
-  - Related companies: SONY, MSFT (console makers), GME (game retail),
-    EA (rival publisher), NVDA, AMD (gaming hardware)
+  - Related companies: SONY, MSFT, GME (game retail),
+    NTDOY, NVDA, AMD
+  - EA was dropped: it went private and was delisted in Aug 2026.
   - SPY (S&P 500) as the market benchmark
 - **GTA 6 events** (`data/events.csv`): trailers, delays, release-date
   confirmation, launch, and sales announcement, each with a source link.
 
 ## Method
 1. Daily return for each stock: today's close vs yesterday's close.
-2. **Abnormal return** = stock's return minus the market's (SPY) return
-   that day, so a GTA 6 effect isn't confused with a general market move.
+2. **Abnormal return** = stock's return minus the market's SPY return
+   that day, so a GTA 6 effect isn't mistaken with the general market's move.
 3. **Cumulative abnormal return (CAR)** = abnormal returns added up from
    the day before to the day after each event.
 4. Compare CARs across event types and companies.
