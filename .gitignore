@@ -8,3 +8,8 @@ __pycache__/
 
 # Mac clutter
 .DS_Store
+
+# R / RStudio files
+.Rhistory
+.RData
+.Rproj.user/
