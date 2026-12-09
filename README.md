@@ -11,7 +11,7 @@ and did they spread to other related companies other than Take-Two?
 ## Data
 - **Daily stock prices** (2023 to present) from Yahoo Finance via `yfinance`:
   - TTWO (Take-Two, publisher of GTA 6)
-  - Related companies: SONY, MSFT, GME (game retail),
+  - Related companies: SONY, MSFT, GME,
     NTDOY, NVDA, AMD
   - EA was dropped: it went private and was delisted in Aug 2026.
   - SPY (S&P 500) as the market benchmark
