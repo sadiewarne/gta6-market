@@ -15,11 +15,11 @@ root = Path(__file__).resolve().parent.parent
 con = duckdb.connect(str(root / "gta6.duckdb"))
 
 sql = Path(sys.argv[1]).read_text()
-# Run each statement in order; print the result of any that return rows.
+# Remove "--" comments first (so a ";" inside a comment can't split a
+# statement), then run each statement in order and print any results.
+sql = "\n".join(line.split("--")[0] for line in sql.splitlines())
 for stmt in [s.strip() for s in sql.split(";") if s.strip()]:
-    if all(line.strip().startswith("--") or not line.strip() for line in stmt.splitlines()):
-        continue  # skip comment-only chunks
     result = con.sql(stmt)
     if result is not None:
-        result.show(max_rows=40)
+        result.show(max_rows=40, max_width=200)
 con.close()
