@@ -1,12 +1,11 @@
 # Did GTA 6 Move the Market?
 
-An event study of how *Grand Theft Auto VI* news affected stock prices,
-built in SQL (DuckDB).
+A study of how *Grand Theft Auto VI* release and news affected stock prices,
+built in SQL.
 
 ## Research question
 Did GTA 6 news move the market beyond Take-Two? How big were the
-reactions to the two delays, the Nov 19, 2026 launch,
-and did they spread to other related companies other than Take-Two?
+reactions to the two delays and the Nov 19, 2026 launch?
 
 ## Data
 - **Daily stock prices** (2023 to present) from Yahoo Finance via `yfinance`:
@@ -57,9 +56,9 @@ outputs/                 charts and result tables
 **Short answer: GTA 6 news did not spread to related companies, and even
 for Take-Two, most big reactions are tangled up with earnings reports.**
 
-**Take-Two reacted, but mostly on earnings days.** Take-Two had an unusually
-large move (more than twice its normal 3-day swing) around 4 of the 7 GTA 6
-events. Three of those four were announced on the same day as quarterly
+**Take-Two reacted, but mostly on just earnings days.** Take-Two had an unusually
+large move, more than twice its normal 3-day swing, around 4 of the 7 GTA 6
+events. 3 of those 4 were announced on the same day as quarterly
 earnings, so the GTA 6 effect can't be separated from the financial results:
 
 | Event | Take-Two CAR (3-day) | Same day as earnings? |
@@ -69,29 +68,27 @@ earnings, so the GTA 6 effect can't be separated from the financial results:
 | Release date confirmed (May 2026) | -8.1% | Yes |
 | Pre-order leak (May 2026) | +7.1% | No |
 
-**The cleanest test was the May 2025 delay** (announced on a Friday morning,
+**The most conclusive test was the May 2025 delay** (announced on a Friday morning,
 no earnings that day). Take-Two fell about 8% that day, more than the whole
-market, but partly recovered, leaving -4.8% over three days, which isn't
-unusual for this stock. The market's first reaction was strong but didn't
-fully last.
+market, but slightly recovered, leaving -4.8% over three days, which isn't
+unusual for this stock specifically. The market's first reaction was strong but didn't seriously last.
 
 **Launch week barely moved Take-Two overall** (+0.6% from Nov 17 to Nov 23,
 2026), despite the record $3.79B day-one sales. The stock rose when reviews
-came out, then gave the gain back during a volatile week for the whole market.
+eventually came out, then gave the gain back during an unpredictable week for the entire market.
 
 **Related companies didn't react in any consistent way.** Sony, Microsoft,
-GameStop, Nintendo, Nvidia and AMD moved in different directions on
-different events. Every unusually large move among them had another
+GameStop, Nintendo, Nvidia, and AMD moved in different directions on
+different events. Every unusually big move among them had another
 explanation (`data/confounds.csv`), such as Microsoft's and Nvidia's
-earnings, except one: Nintendo fell 9% around the release-date
-confirmation, for reasons this project couldn't identify.
+earnings. There was one exception which was Nintendo. Nintendo fell 9% around the release-date confirmation, which this project's data couldn't relevantly identify.
 
 **Takeaway:** a simple analysis makes GTA 6 look like a big market mover.
-Checking for other news in the same window shows the clearly GTA 6-driven
-effect is much smaller, and limited to Take-Two.
+Checking for other news in the same window using SQL shows the clearly GTA 6-driven
+effect is much smaller, and limited to just Take-Two.
 
 ## Limitations
-- Event studies show what moved around a date, not what *caused* it.
+- Event studies show what moved around a date, not what actually caused it.
 - Several GTA 6 announcements came with earnings reports, which can't be separated.
 - Abnormal returns subtract the whole market's move (SPY) one-for-one;
   a fuller model would adjust for how sensitive each stock is to the market.
