@@ -1,0 +1,10 @@
+event_id,announce_date,reaction_date,event_type,same_day_as_earnings,description,source_url
+1,2023-11-08,2023-11-08,trailer_announcement,true,"Rockstar announces first GTA 6 trailer coming in December (morning post; earnings released after close same day)",https://www.nbclosangeles.com/news/business/money-report/take-two-stock-up-ahead-of-earnings-on-anticipation-for-gta-6-announcement/3263466/
+2,2023-12-04,2023-12-05,trailer,false,"First GTA 6 trailer released Monday evening after a leak; first full trading day is Dec 5",https://www.cnbc.com/2023/12/04/take-two-stock-slips-as-rockstar-games-posts-grand-theft-auto-trailer.html
+3,2025-05-02,2025-05-02,delay,false,"GTA 6 delayed from fall 2025 to May 26 2026 (announced Friday morning, no earnings that day)",https://fortune.com/2025/05/02/grand-theft-auto-vi-delay-release-date-may-2026
+4,2025-11-06,2025-11-07,delay,true,"GTA 6 delayed from May 26 2026 to Nov 19 2026 (announced after close with quarterly earnings)",https://www.pcgamer.com/games/action/grand-theft-auto-6-is-delayed-to-november-these-extra-months-will-allow-us-to-finish-the-game-with-the-level-of-polish-you-have-come-to-expect-and-deserve
+5,2026-05-13,2026-05-14,leak,false,"Retailer pre-order email leak fuels speculation",https://www.notebookcheck.net/Despite-GTA-6-release-date-confidence-Take-Two-Interactive-stock-keeps-falling.1308071.0.html
+6,2026-05-21,2026-05-22,date_confirmation,true,"Take-Two reconfirms Nov 19 2026 release date with Q4 earnings (after close)",https://stocktwits.com/news-articles/markets/equity/why-is-ttwo-stock-jumping-in-premarket/cZgR3gyReoJ
+7,2026-11-18,2026-11-18,reviews,false,"Launch eve: reviews published and global midnight rollout begins",https://foxbusiness.com/markets/take-two-stock-jumps-over-6-rockstars-long-awaited-gta-vi-arrives-after-13-year-wait
+8,2026-11-19,2026-11-19,launch,false,"GTA 6 launches on PS5 and Xbox Series X|S",https://www.benzinga.com/node/63289414
+9,2026-11-20,2026-11-20,sales_announcement,false,"Take-Two announces 3.79 billion dollars in day-one sales and 32.5 million pre-release copies",https://playday.one/2026/11/20/gta-6-biggest-entertainment-launch-in-history/

@@ -1,0 +1,10 @@
+# Database file (rebuilt from the CSVs and SQL, so no need to save it)
+*.duckdb
+*.duckdb.wal
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Mac clutter
+.DS_Store
